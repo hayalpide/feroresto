@@ -1,24 +1,22 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
-import { DEFAULT_LOCALE, isLocale, type Locale } from "./locales";
+import { DEFAULT_LOCALE, PREFERRED_LOCALE, isLocale, type Locale } from "./locales";
 import { formatMessage, type MessageValues } from "./message";
 import en from "./dictionaries/en.json";
 import es from "./dictionaries/es.json";
 import fr from "./dictionaries/fr.json";
 import it from "./dictionaries/it.json";
 import pt from "./dictionaries/pt.json";
+import tr from "./dictionaries/tr.json";
 
-const DICTIONARIES: Record<Locale, Record<string, string>> = { en, es, fr, it, pt };
+const DICTIONARIES: Record<Locale, Record<string, string>> = { tr, en, es, fr, it, pt };
 const STORAGE_KEY = "nodedr-locale";
 
 function detectBrowserLocale(): Locale {
-  if (typeof navigator === "undefined") return DEFAULT_LOCALE;
-  for (const lang of navigator.languages ?? [navigator.language]) {
-    const short = lang.slice(0, 2).toLowerCase();
-    if (isLocale(short)) return short;
-  }
-  return DEFAULT_LOCALE;
+  // This copy of OrderRestro is set up for Turkey: start in Turkish unless the
+  // person has picked another language.
+  return PREFERRED_LOCALE;
 }
 
 export type Translate = (key: string, vars?: MessageValues) => string;
@@ -48,7 +46,7 @@ export function I18nProvider({
   // (so hydration matches), then swaps to the saved/browser locale right
   // after mount — the same pattern the QR page already uses for
   // sessionStorage reads.
-  const [locale, setLocaleState] = useState<Locale>(fixedLocale ?? DEFAULT_LOCALE);
+  const [locale, setLocaleState] = useState<Locale>(fixedLocale ?? PREFERRED_LOCALE);
 
   useEffect(() => {
     if (fixedLocale) return;
