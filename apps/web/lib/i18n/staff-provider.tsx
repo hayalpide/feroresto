@@ -5,6 +5,7 @@ import { LocaleMessages, useI18n } from "./context";
 import { DEFAULT_LOCALE, LOCALE_TAGS, type Locale } from "./locales";
 
 const load = {
+  tr: () => import("./staff/tr.json"),
   es: () => import("./staff/es.json"),
   fr: () => import("./staff/fr.json"),
   it: () => import("./staff/it.json"),
